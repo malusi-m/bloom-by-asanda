@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Live as of the real domain going up — indexing is on.
+         src/config/site.ts IS_LAUNCHED is also set to true, which drives
+         the per-route robots tag in components/seo/seo.tsx. -->
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#4A051A" />
+
+    <title>Bloom by Asanda |  Handbags Online in Durban, South Africa</title>
+    <meta
+      name="description"
+      content="Shop  handbags online from Bloom, a Durban-based handbag boutique. Totes, crossbody bags, mini bags and clutches, with secure checkout and nationwide delivery across South Africa via WhatsApp ordering."
+    />
+    <meta
+      name="keywords"
+      content="handbags Durban, handbags online South Africa, buy handbags online Durban, ladies handbags Durban, crossbody bags South Africa, tote bags online, leather handbags Durban, affordable handbags South Africa, handbag boutique KwaZulu-Natal"
+    />
+    <meta name="author" content="Bloom by Asanda" />
+
+    <!-- Canonical + defaults below are static fallbacks for crawlers/scrapers
+         that don't execute JavaScript (e.g. WhatsApp/Facebook link previews).
+         Per-route tags are then refined at runtime by src/components/seo/seo.tsx.
+         Keep the URL/title/description here in sync with src/config/site.ts. -->
+    <link rel="canonical" href="https://www.bloombyasanda.co.za/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bloom by Asanda" />
+    <meta property="og:title" content="Bloom by Asanda |  Handbags Online in Durban, South Africa" />
+    <meta
+      property="og:description"
+      content="Shop  handbags online from Bloom, a Durban-based handbag boutique. Totes, crossbody bags, mini bags and clutches, with nationwide delivery and easy WhatsApp ordering."
+    />
+    <meta property="og:url" content="https://www.bloombyasanda.co.za/" />
+    <meta property="og:image" content="https://www.bloombyasanda.co.za/og-image.jpg" />
+    <meta property="og:locale" content="en_ZA" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bloom by Asanda |  Handbags Online in Durban, South Africa" />
+    <meta
+      name="twitter:description"
+      content="Shop  handbags online from Bloom, a Durban-based handbag boutique. Nationwide delivery, easy WhatsApp ordering."
+    />
+    <meta name="twitter:image" content="https://www.bloombyasanda.co.za/og-image.jpg" />
+
+    <!-- Static structured data fallback for non-JS crawlers. The Home page
+         also injects this at runtime via react-helmet-async; Google dedupes
+         on @id so having both is safe. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "OnlineStore",
+        "@id": "https://www.bloombyasanda.co.za/#business",
+        "name": "Bloom by Asanda",
+        "url": "https://www.bloombyasanda.co.za/",
+        "image": "https://www.bloombyasanda.co.za/og-image.jpg",
+        "description": "Online handbags from a Durban-based boutique, with nationwide delivery across South Africa and WhatsApp ordering.",
+        "telephone": "+27750443440",
+        "priceRange": "R R R",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Durban",
+          "addressRegion": "KwaZulu-Natal",
+          "addressCountry": "ZA"
+        },
+        "areaServed": ["Durban", "Pietermaritzburg", "KwaZulu-Natal", "South Africa"],
+        "currenciesAccepted": "ZAR"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

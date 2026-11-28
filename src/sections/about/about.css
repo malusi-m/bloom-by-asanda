@@ -1,0 +1,137 @@
+.about_section{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: left;
+}
+
+.about_section-left{
+  padding: 6rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.about_section-left-header{
+  gap: 0.5rem;
+}
+
+.about_section-left-article{
+  padding: 0.625rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.about_section-left-title {
+  color: var(--color-black);
+  font-family: var(--playfair-display);
+  font-size: clamp(2rem, 1.2rem + 4vw, 4rem); /* scales properly now, was barely growing */
+}
+
+.about_section-text {
+  font-family: var(--montserrat);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.125rem); /* was clamping near 10px everywhere */
+  line-height: 1.6;
+}
+
+.about_section-left-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.about_section-left-button {
+  display: inline-block;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--montserrat);
+  font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1rem); /* was a fixed 10px — fixed */
+  font-weight: 500;
+  padding: 0.875rem 1.5rem; /* was 0.625rem all around — a bit tight for a button */
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.about_section-left-button:hover {
+  background-color: var(--color-burgundy-dark);
+}
+
+.about_section-left-button--ghost {
+  background-color: transparent;
+  color: var(--color-black);
+  border: 1px solid var(--color-black);
+}
+
+.about_section-left-button--ghost:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.about_section-right{
+  height: 100%;
+  /* Defines the image source path */
+  background-image: url('../../assets/about/about-image.png'); 
+  
+  /* Centers the image horizontally and vertically */
+  background-position: center; 
+  
+  /* Prevents the image from repeating like a tile grid */
+  background-repeat: no-repeat; 
+  
+  /* Scales the image to fill the container without losing aspect ratio */
+  /* 'auto 100%' forces the image height to fit perfectly top-to-bottom */
+    background-size: auto 100%; 
+    
+    /* Keeps the image tucked cleanly against the dividing center line */
+    background-position: center right; 
+  
+  /* Provides a fallback color if the image fails to load */
+  /* background-color: #C8B7A5;  */
+}
+
+
+@media (max-width: 1024px) {
+  .about_section-left {
+    padding: 4rem 2.5rem; /* less than desktop's 6rem/4rem */
+    gap: 2rem;
+    min-height: 100vh;
+  }
+  .about_section-left-title {
+    font-size: clamp(2rem, 1.5rem + 3vw, 3rem);
+  }
+  .about_section-right{
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+
+  }
+}
+
+@media (max-width: 640px) {
+  .about_section {
+    grid-template-columns: 1fr;
+  }
+  .about_section-left {
+    padding: 2rem 1.25rem;
+  }
+  .about_section-left-title {
+    font-size: clamp(1.75rem, 1.4rem + 4vw, 2.5rem);
+  }
+  .about_section-text {
+    font-size: 1rem; /* fixed at mobile, clamp's vw growth isn't needed at this narrow range */
+  }
+  .about_section-left-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  .about_section-left-button {
+    width: 100%;
+    text-align: center;
+  }
+  .about_section-right {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+  }
+}

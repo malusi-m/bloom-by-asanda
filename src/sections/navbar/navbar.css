@@ -1,0 +1,199 @@
+.navbar {
+  padding-top: 3rem;
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  min-height: 3.75rem;
+  position: sticky;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 0 2rem;
+}
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--alex-brush);
+  font-size: clamp(1rem, 1rem + 1vw, 1.8rem);
+}
+.navlinks {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 0.5856rem + 1.768vw, 2rem);
+}
+.navlink {
+  white-space: nowrap;
+}
+.navlinks li a {
+  font-family: var(--montserrat);
+  font-size: clamp(0.75rem, 0.5rem + 0.625vw, 1rem);
+  font-weight: 200;
+}
+.nav-btn button {
+  background-color: var(--color-black);
+}
+
+/* Cart is visible on all breakpoints; hamburger is mobile-only */
+.hamburger-icon {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.cart-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.cart-icon__glyph {
+  position: relative;
+  display: flex;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.cart-icon__badge {
+  position: absolute;
+  top: -0.3125rem;
+  right: -0.4375rem;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background-color: var(--color-pink);
+  color: var(--color-burgundy-dark);
+  font-family: var(--montserrat);
+  font-size: 0.625rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: auto 1fr auto auto; /* logo | spacer | cart | hamburger */
+    gap: 0.5rem;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+  }
+
+  .logo {
+    grid-column: 1;
+    justify-content: flex-start;
+  }
+
+  .navlinks,
+  .nav-btn {
+    display: none; /* hidden on mobile, shown via hamburger menu instead */
+  }
+
+  .hamburger-icon,
+  .cart-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Mobile dropdown menu, toggled via JS */
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    background-color: var(--color-cream);
+    padding: 0;
+    gap: 0;
+  }
+  .mobile-menu.open {
+    display: flex;
+  }
+
+  .mobile-menu__item {
+    border-bottom: 1px solid rgba(74, 5, 26, 0.35);
+  }
+
+  .mobile-menu__item a {
+    display: block;
+    width: 100%;
+    padding: 1.125rem 1.5rem;
+    text-align: center;
+    font-family: var(--playfair-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-burgundy);
+  }
+
+  .mobile-menu__item.is-active {
+    border-bottom: none;
+    background: linear-gradient(
+      to right,
+      rgba(74, 5, 26, 0) 0%,
+      rgba(74, 5, 26, 0.55) 25%,
+      var(--color-burgundy) 45%
+    );
+  }
+
+  .mobile-menu__item.is-active a {
+    color: var(--color-white);
+  }
+
+  .mobile-menu__cta {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .mobile-menu__whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    border-radius: 999px;
+    background-color: var(--color-burgundy);
+    color: var(--color-white);
+    font-family: var(--montserrat);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mobile-menu__whatsapp-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 641px) {
+  .hamburger-icon,
+  .mobile-menu {
+    display: none; /* only relevant on mobile */
+  }
+}

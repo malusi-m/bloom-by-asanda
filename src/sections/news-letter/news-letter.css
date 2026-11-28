@@ -1,0 +1,45 @@
+.news_letter {
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(1.5rem, 1rem + 4vw, 5rem);
+  gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  font-family: var(--montserrat);
+}
+
+.news_letter-title {
+  font-size: clamp(2rem, 1.2rem + 3.5vw, 4.5rem); /* was capping at 3rem, now grows much bigger on desktop */
+  font-family: var(--playfair-display);
+  line-height: 1.1;
+}
+
+.news_letter-description {
+  font-size: clamp(0.95rem, 0.85rem + 0.6vw, 1.25rem); /* was bottoming out at 5px — fixed floor + bigger ceiling */
+  max-width: 40rem; /* keeps long lines readable at desktop width */
+}
+
+.news_letter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  background-color: var(--color-burgundy-dark);
+  color: var(--color-white);
+  padding: clamp(0.75rem, 0.6rem + 0.6vw, 1rem) clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.125rem); /* was bottoming out at 6px — now legible everywhere */
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+}
+.news_letter-btn:hover {
+  border: 1px double var(--color-pink);
+}
+
+.news_letter .small-text {
+  font-size: clamp(0.7rem, 0.65rem + 0.2vw, 0.85rem);
+  opacity: 0.8;
+}
